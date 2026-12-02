@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>News24</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&amp;family=Figtree:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+:root{--ink:#101218;--paper:#eef0f3;--card:#fff;--mute:#5d6470;--line:#d9dde3;--ac:#ffd400;--ac2:#e5372b;--dark:#17181d;--r:14px;
+--d:'Bricolage Grotesque','Arial Black',sans-serif;--b:'Figtree',system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.55 var(--b)}
+a{color:inherit;text-decoration:none}img{max-width:100%}
+:focus-visible{outline:3px solid var(--ac2);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.top{background:var(--dark);color:#fff}
+.top .wrap{display:flex;align-items:center;gap:18px;min-height:56px;padding-top:6px;padding-bottom:6px}
+.top-brand{display:inline-flex;align-items:center;gap:14px;flex-shrink:0}
+.top-logos{display:inline-flex;align-items:center;flex-shrink:0}
+.top-logos.multi{padding-right:4px}
+.top-logos img{width:auto;object-fit:contain;display:block;border-radius:4px}
+.top nav{display:flex;align-items:center;gap:22px;flex:1;font-weight:500;font-size:15px;overflow:visible;flex-wrap:wrap}
+.top nav>a,.dd>a{display:inline-flex;align-items:center;padding:12px 0;line-height:1.2}
+.top nav a:hover{color:var(--ac)}
+.logo{font:800 20px var(--d);letter-spacing:-.02em;white-space:nowrap}.logo i{font-style:normal;color:var(--ac)}
+.sub{background:var(--ac);color:#111;font-weight:700;padding:8px 18px;border-radius:999px;font-size:14px;white-space:nowrap;flex-shrink:0}
+.mast{font:800 clamp(64px,17vw,210px)/.85 var(--d);letter-spacing:-.05em;margin:34px 0 8px;text-transform:uppercase}
+.tag{color:var(--mute);margin:0 0 28px;font-size:17px}
+.bg{background-size:cover;background-position:center;background-color:#333}
+.hero{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:16px;height:520px}
+.hc{position:relative;border-radius:var(--r);overflow:hidden;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:24px;text-align:left;border:0;font:inherit;cursor:pointer}
+.hc:before{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.85),rgba(0,0,0,.05) 70%)}
+.hc>*{position:relative}.hc:first-child{grid-row:span 2}
+.hc h3{margin:6px 0 0;font:800 22px/1.15 var(--d)}.hc:first-child h3{font-size:clamp(28px,4vw,46px);max-width:15ch}
+.hc.is-vid:after{content:"";position:absolute;left:50%;top:44%;width:68px;height:68px;margin:-34px;border-radius:50%;background:var(--ac) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6.5v11l9-5.5z'/%3E%3C/svg%3E") center/34px no-repeat;box-shadow:0 8px 24px rgba(0,0,0,.45);transition:transform .2s;z-index:2}
+.hc.is-vid:hover:after{transform:scale(1.12)}
+.cat{display:inline-block;align-self:flex-start;background:var(--ac2);color:#fff;font:700 13px var(--b);padding:2px 10px;border-radius:6px}
+.meta{font-size:14px;color:var(--mute)}.hc .meta{color:#ddd}
+h2.sec{font:800 clamp(30px,4vw,44px)/1 var(--d);letter-spacing:-.03em;margin:0}
+section{padding:60px 0 0}.shead{display:flex;justify-content:space-between;align-items:end;margin-bottom:24px;gap:16px}
+.shead a{font-weight:700;border-bottom:2px solid var(--ac)}
+.lat{display:grid;grid-template-columns:2fr 1fr;gap:20px;align-items:start}
+.row{display:grid;grid-template-columns:200px 1fr;gap:20px;background:var(--card);border-radius:var(--r);padding:12px;margin-bottom:14px}
+.row .bg{border-radius:10px;min-height:130px}.row h3{font:700 20px/1.25 var(--d);margin:4px 0 6px}.row p{margin:0 0 8px;color:var(--mute)}
+.row .cat{background:none;color:var(--ac2);padding:0}
+.trend{background:var(--card);border-radius:var(--r);padding:20px;position:sticky;top:16px}
+.trend h3{font:800 20px var(--d);margin:0 0 6px}.trend a{display:block;padding:12px 0 12px 16px;border-top:1px solid var(--line);position:relative;font-weight:500}
+.trend a:before{content:"";position:absolute;left:0;top:19px;width:7px;height:7px;background:var(--ac2)}.trend a:hover{color:var(--ac2)}
+/* Connected topics/posts panel */
+.conn-list{display:flex;flex-direction:column;gap:18px}
+.conn-card{position:relative;background:var(--card);border-radius:var(--r);padding:18px;border:1px solid var(--line);box-shadow:0 2px 10px rgba(0,0,0,.03)}
+.conn-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:14px}
+.conn-badge{display:inline-flex;align-items:center;gap:6px;background:var(--ink);color:#fff;font:700 12px var(--b);padding:4px 11px;border-radius:999px;letter-spacing:.02em}
+.conn-badge i{font-style:normal;color:var(--ac)}
+.conn-note{font-size:14px;color:var(--mute);margin:0}
+.conn-pair{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:stretch}
+.conn-node{display:flex;gap:14px;align-items:center;background:var(--paper);border-radius:11px;padding:12px;border:1.5px solid transparent;transition:border-color .15s,transform .15s}
+.conn-node:hover{border-color:var(--ink);transform:translateY(-1px)}
+.conn-node .bg{width:96px;height:76px;border-radius:8px;flex:none}
+.conn-node .cat{background:none;color:var(--ac2);padding:0;font-size:12px}
+.conn-node h3{font:800 17px/1.22 var(--d);margin:2px 0 4px}
+.conn-node .meta{font-size:12px}
+.conn-bridge{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:0 4px;color:var(--ink)}
+.conn-bridge span{width:34px;height:34px;border-radius:50%;background:var(--ac);color:#111;display:grid;place-items:center;font:800 16px var(--d);box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.staff{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.pc{background:var(--card);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.pc .ph{aspect-ratio:4/5;display:grid;place-items:center;font:800 64px var(--d);color:rgba(255,255,255,.9)}
+.pc .in{padding:16px}.pc h3{margin:0;font:800 20px var(--d)}.pc .role{color:var(--mute);font-size:14px;margin-bottom:8px}.pc p{font-size:14px;margin:0 0 12px;color:#3a3f48}
+.links{display:flex;flex-wrap:wrap;gap:6px}.links a{border:1.5px solid var(--ink);border-radius:999px;padding:3px 12px;font-size:13px;font-weight:700}
+.links a:hover{background:var(--ink);color:#fff}
+.ed{background:var(--dark);color:#fff;margin-top:60px;padding:56px 0}.ed section{padding:0}
+.ed .meta{color:#aaa}.ed .shead a{border-color:var(--ac);color:var(--ac)}
+.eg{display:grid;grid-template-columns:1fr 1.6fr 1fr;gap:22px}
+.ec{display:block}.ec .bg{aspect-ratio:3/2;border-radius:10px;margin-bottom:12px}
+.ec h3{font:700 20px/1.25 var(--d);margin:4px 0 6px}.ec .cat{background:none;padding:0;color:var(--ac)}
+.eg .big{grid-row:span 2}.eg .big .bg{aspect-ratio:auto;height:430px}.eg .big h3{font-size:32px}
+.vg{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.vc{background:var(--card);border-radius:var(--r);overflow:hidden;cursor:pointer;border:0;padding:0;text-align:left;font:inherit;color:inherit}
+.vc .bg{aspect-ratio:16/9;position:relative}
+.vc .bg:after{content:"";position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px;border-radius:50%;background:var(--ac) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6.5v11l9-5.5z'/%3E%3C/svg%3E") center/34px no-repeat;transition:transform .2s}
+.vc:hover .bg:after{transform:scale(1.12)}.vc .in{padding:16px}.vc h3{margin:0 0 4px;font:700 19px/1.25 var(--d)}.vc p{margin:0;font-size:14px;color:var(--mute)}
+.news{margin-top:60px;background:var(--dark);color:#fff;border-radius:var(--r);padding:56px 24px;text-align:center}
+.news h2{font:800 clamp(26px,4vw,40px)/1.1 var(--d);margin:0 0 22px;letter-spacing:-.02em}
+.news form{display:flex;gap:8px;max-width:520px;margin:0 auto}.news input{flex:1;padding:14px 16px;border-radius:10px;border:0;font:inherit;min-width:0}
+.news button{background:var(--ac2);color:#fff;border:0;border-radius:10px;padding:0 22px;font:700 15px var(--b);cursor:pointer}
+footer{margin-top:60px;background:#0c0d10;color:#c9ccd2;padding:48px 0 30px;font-size:15px}
+.fg{display:grid;grid-template-columns:1.5fr repeat(3,1fr);gap:30px}.fg h4{color:#fff;margin:0 0 10px;font:700 16px var(--d)}.fg a{display:block;padding:3px 0}.fg a:hover{color:var(--ac)}
+.copy{border-top:1px solid #272a31;margin-top:30px;padding-top:18px;font-size:13px;color:#8a8f98}
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;place-items:center;z-index:50;padding:20px}#modal.on{display:grid}
+#modal .box{width:min(960px,100%);aspect-ratio:16/9;position:relative}#modal iframe,#modal video{width:100%;height:100%;border:0;border-radius:10px;background:#000}
+#modal button{position:absolute;right:0;top:-44px;background:var(--ac);border:0;border-radius:8px;padding:6px 14px;font:700 14px var(--b);cursor:pointer}
+/* editor */
+#fab{position:fixed;right:18px;bottom:18px;z-index:40;background:var(--ac);color:#111;border:0;border-radius:999px;padding:14px 22px;font:800 15px var(--b);cursor:pointer;box-shadow:0 6px 24px rgba(0,0,0,.3)}
+#drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:#fff;z-index:60;transform:translateX(100%);transition:transform .25s;display:flex;flex-direction:column;box-shadow:-10px 0 40px rgba(0,0,0,.25);font-size:14px}
+#drawer.on{transform:none}
+.dh{padding:14px 16px;background:var(--dark);color:#fff;display:flex;justify-content:space-between;align-items:center}.dh b{font:800 17px var(--d)}
+.tools{padding:10px 12px;display:flex;flex-wrap:wrap;gap:6px;border-bottom:1px solid var(--line);background:#f7f8fa}
+.tools button,.mini{border:1.5px solid var(--ink);background:#fff;border-radius:8px;padding:6px 10px;font:700 13px var(--b);cursor:pointer}
+.tools .pri{background:var(--ink);color:#fff}.tools .pri2{background:var(--ac);border-color:var(--ac)}
+.dbody{overflow:auto;flex:1;padding:8px 12px 80px}
+details{border:1px solid var(--line);border-radius:10px;margin:8px 0;background:#fff}summary{cursor:pointer;padding:10px 12px;font-weight:800}
+details>div{padding:0 12px 12px}.item{border:1px solid var(--line);border-radius:8px;margin:8px 0;background:#fafbfc}.item>summary{font-weight:700;font-size:13px}
+.item .ib{padding:0 10px 10px}label{display:block;font-size:12px;font-weight:700;color:var(--mute);margin:8px 0 3px}
+.dbody input,.dbody textarea,.dbody select{width:100%;padding:7px 9px;border:1px solid #c5cad2;border-radius:6px;font:inherit}.dbody textarea{min-height:64px;resize:vertical}
+.dbody input[type=color]{padding:0;height:34px}.dbody input[type=range]{padding:0;accent-color:var(--ink)}.ir{display:flex;gap:6px;align-items:center}.ir input{flex:1}
+.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.hint{font-size:12px;color:var(--mute);margin:6px 0}
+.logo-prev{display:flex;align-items:center;gap:10px;background:#17181d;padding:8px 10px;border-radius:8px;margin-top:6px}
+.logo-prev img{height:32px;width:auto;object-fit:contain;border-radius:4px}
+.logo-prev span{color:#fff;font-size:12px;opacity:.85;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:10px;z-index:90;display:none;font-weight:700}
+.dd{position:relative;display:inline-flex;align-items:center}.menu{display:none;position:absolute;top:calc(100% - 4px);left:-12px;background:#fff;color:var(--ink);min-width:180px;border-radius:10px;padding:6px;box-shadow:0 12px 30px rgba(0,0,0,.25);z-index:30}
+.dd:hover .menu,.dd:focus-within .menu{display:block}.menu a{display:block;padding:8px 12px;border-radius:6px;line-height:1.3}.menu a:hover{background:var(--paper);color:var(--ink)}
+.row,.ec,.vc,.pc{position:relative}.row .bg{display:block}
+.x{position:absolute;top:8px;right:8px;z-index:9;background:#e5372b;color:#fff;border-radius:50%;width:28px;height:28px;display:grid;place-items:center;font:700 14px var(--b);cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+.hero.n1,.hero.n2{grid-template-rows:1fr}.hero.n1{grid-template-columns:1fr}.hero.n2{grid-template-columns:1fr 1fr}.hero.n1 .hc:first-child,.hero.n2 .hc:first-child{grid-row:auto}
+.lat.solo{grid-template-columns:1fr}.eg.flat{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.vg{grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))}
+.tgrp{margin-bottom:36px}.gt{font:800 24px var(--d);margin:0 0 14px}
+.tg{display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr))}
+.tg.featured{grid-template-columns:repeat(auto-fill,minmax(min(360px,100%),1fr))}.tg.featured .pc{flex-direction:row}.tg.featured .ph{width:42%;aspect-ratio:auto;min-height:260px;flex:none}
+.tg.compact{grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr))}.tg.compact .pc{flex-direction:row;align-items:center;padding:12px;gap:12px}.tg.compact .ph{width:72px;height:72px;aspect-ratio:auto;border-radius:50%;font-size:26px;flex:none}.tg.compact .in{padding:0}.tg.compact p{display:none}
+.artpage{padding:34px 0 60px}.artpage h1{font:800 clamp(32px,5vw,56px)/1.05 var(--d);letter-spacing:-.03em;margin:10px 0 8px;max-width:22ch}
+.back{font-weight:700;border-bottom:2px solid var(--ac);display:inline-block;margin-bottom:22px}
+.ag{display:grid;grid-template-columns:1fr 320px;gap:40px;align-items:start}.narrow{max-width:780px}
+.cv{width:100%;border-radius:var(--r);margin:22px 0 4px;display:block}
+.cov{min-height:62vh;display:flex;align-items:flex-end;color:#fff;position:relative;margin-top:-34px;margin-bottom:34px}.cov:before{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.85),rgba(0,0,0,.1))}
+.cov .wrap{position:relative;padding-bottom:40px}.cov .meta{color:#ddd}
+.body{font-size:18px;max-width:72ch;margin-top:22px}.body p{margin:0 0 1.1em}.body h2{font:800 34px/1.1 var(--d);margin:1.4em 0 .5em}.body h3{font:800 25px/1.15 var(--d);margin:1.3em 0 .4em}
+.body blockquote{margin:1.4em 0;padding:4px 0 4px 20px;border-left:6px solid var(--ac);font:700 26px/1.3 var(--d)}
+.body figure{margin:1.4em 0}.body img{width:100%;border-radius:10px;display:block}.body figcaption{font-size:13px;color:var(--mute);margin-top:6px}
+.gal{display:grid;gap:12px;margin:1.4em 0}.gal figure{margin:0}.gal.g2{grid-template-columns:1fr 1fr}.gal.g3{grid-template-columns:repeat(3,1fr)}
+.vid{aspect-ratio:16/9;margin:1.4em 0}.vid iframe{width:100%;height:100%;border:0;border-radius:10px}.body hr{border:0;border-top:2px solid var(--line);margin:2em 0}
+.serif .body{font-family:Georgia,'Times New Roman',serif;font-size:20px;line-height:1.7}
+.btn{background:var(--ink);color:#fff;border:0;border-radius:8px;padding:10px 18px;font:700 14px var(--b);cursor:pointer;display:inline-block}.btn.alt{background:var(--ac);color:#111}
+.abtns{display:flex;gap:10px;margin:28px 0}
+.rel h3{font:800 20px var(--d);margin:0 0 12px}.rc{display:flex;gap:12px;background:var(--card);border-radius:10px;padding:8px;margin-bottom:10px}.rc .bg{width:84px;height:64px;border-radius:8px;flex:none}.rc b{display:block;font:700 15px/1.25 var(--d)}
+.rc .conn-tag{display:inline-block;font-size:11px;font-weight:700;background:var(--ac);color:#111;padding:1px 7px;border-radius:4px;margin-bottom:3px}
+.artpage.dark{background:var(--dark);color:#eee}.artpage.dark .meta{color:#aaa}.artpage.dark .rc{background:#23252c}.artpage.dark .btn:not(.alt){background:#fff;color:#111}
+.ir select{width:130px!important;flex:none}.dbody code{background:#eef0f3;padding:0 4px;border-radius:4px}
+@media(max-width:900px){.hero{grid-template-columns:1fr;grid-template-rows:none;height:auto}.hc{min-height:260px}.hc:first-child{grid-row:auto;min-height:380px}
+.lat,.eg,.vg{grid-template-columns:1fr}.staff{grid-template-columns:1fr 1fr}.fg{grid-template-columns:1fr 1fr}.eg .big{grid-row:auto}.eg .big .bg{height:260px}.trend{position:static}.row{grid-template-columns:1fr}
+.conn-pair{grid-template-columns:1fr}.conn-bridge{padding:2px 0}}
+@media(max-width:900px){.ag{grid-template-columns:1fr}.eg.flat{grid-template-columns:1fr}.tg.featured .pc{flex-direction:column}.tg.featured .ph{width:100%}.gal.g3{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{#fab,#drawer{display:none}}
+</style>
+</head>
+<body>
+<div id="app"></div><div id="modal" class=""></div><div id="drawer" class=""></div><button id="fab" hidden="">✎ Edit site</button><div id="toast" style="display: none;">Downloaded site-data.json</div>
+<script id="site-data" type="application/json">{"site":{"name":"T.N.B.R 97.10","tagline":"Tinig ng Kabataan Radio! Hatid sainyo ang mga makabuluhang balita, makabuluhang talakayan! At ang boses ng kabataan.","title":"News24","accent":"#ffd400","accent2":"#e5372b","dark":"#17181d","subscribeUrl":"","subscribeTitle":"Get the news first. Subscribe to our latest updates.","subscribeBtn":"Subscribe now","topBtn":"Subscribe","topBtnUrl":"#subscribe","email":"magogabriel15@gmail.com","copyright":"© 2026 Tinig ng Kabataan Radio 97.10. All rights reserved.","logoScale":"100","logoHeight":34,"logoGap":12},"topLogos":[{"img":"https://raw.githubusercontent.com/MagoSSQ/Project_Edusulatin-Group4/refs/heads/main/WebAssets/dyci-logo-with-text-white.webp","alt":"","url":"","scale":100},{"img":"https://raw.githubusercontent.com/MagoSSQ/Project_Edusulatin-Group4/refs/heads/main/WebAssets/Screenshot%202026-12-02%20234647.png","alt":"","url":"","scale":100}],"nav":[{"label":"Latest","url":"#latest","sub":"Europe | #\nAsia | #\nAmericas | #"},{"label":"Connected","url":"#connected","sub":""},{"label":"Team","url":"#team","sub":""},{"label":"Editor’s pick","url":"#picks","sub":""},{"label":"Videos","url":"#videos","sub":""},{"label":"About","url":"#footer","sub":""}],"hero":[{"title":"PAGOD NA, PERO KAILANGANG LUMABAN: Mga Estudyante, Nagbabahagi ng Karanasan sa Academic Stress","cat":"Academic Stress: Mga Dahilan at Pamamaraan sa Pagharap","author":"John Gabriel C. Mago","time":"A day ago","img":"https://raw.githubusercontent.com/MagoSSQ/Project_Edusulatin-Group4/refs/heads/main/WebAssets/probe-academic-stress.png","url":"#post-p0","video":"https://www.youtube.com/watch?v=CCuj6FBoCqI","id":"h0","body":"# SA LIKOD NG MGA GRADES: Academic Stress, Hamon sa mga Estudyanteng Sabay-sabay Hinahabol ang mga Deadline\n\nHindi madali ang maging estudyante. Sa likod ng bawat mataas na grado ay ang oras na ginugol sa pag-aaral, sunod-sunod na performance tasks, quizzes, at mga deadline na kailangang tapusin. Para sa ilan, hindi pa man natatapos ang isang gawain ay mayroon na namang bagong aktibidad na kailangang asikasuhin.\n\nSa patuloy na pagdami ng mga gawain sa paaralan, nagiging malaking hamon para sa mga estudyante ang pagbabalanse ng kanilang oras sa pag-aaral, personal na buhay, at pahinga.\n\nSa isang panayam sa 15 estudyante mula sa Dr. Yanga's Colleges, Inc. (DYCI), ibinahagi nila ang kanilang mga karanasan tungkol sa academic stress, kabilang ang mga dahilan nito, mga epekto sa kanilang pang-araw-araw na buhay, at mga paraan upang makayanan ito.\n\nBatay sa mga nakalap na sagot, isa sa mga pangunahing dahilan ng academic stress ang sabay-sabay na pagbibigay ng mga gawain mula sa iba't ibang asignatura. Kabilang dito ang magkakasabay na performance tasks, quizzes, examinations, at iba pang school requirements na may magkakalapit na deadlines.\n\nPara sa ilang estudyante, nagiging mahirap itong pamahalaan dahil hindi lamang sa paaralan may mga responsibilidad. Mayroon ding mga gawaing kailangang gawin sa bahay. Dagdag pa rito, hindi pare-pareho ang bilis ng bawat estudyante sa pag-unawa ng mga aralin. May ilan na nangangailangan ng mas maraming oras para makapag-review at makasabay sa kanilang mga leksyon.\n\nNadaragdagan din ang pressure dahil sa mga grado at expectations, lalo na para sa mga estudyanteng kabilang sa pilot o star sections. Ang kagustuhang mapanatili ang magandang academic performance ay nagiging dagdag na responsibilidad para sa ilan.\n\nHindi lamang sa kanilang pag-aaral nararamdaman ang epekto ng academic stress. Ayon sa mga estudyanteng nainterbyu, nagdudulot din ito ng pagkapagod, burnout, at pagkalito kung aling gawain ang dapat unahin. May ilan ding pinipiling pansamantalang lumayo sa kanilang mga kaibigan at komunidad upang makapagpahinga at magkaroon ng oras para sa sarili.\n\nKaugnay nito, sa pag-aaral nina Tan et al. (2021), sinuri ang mga karanasan at adjustments ng mga estudyante sa isang unibersidad sa Pilipinas, pati na rin ang mga bagay na may kaugnayan sa kanilang mental health. Ipinapakita nito ang kahalagahan ng pag-unawa sa mga hamong nararanasan ng mga estudyante habang hinaharap nila ang kanilang mga responsibilidad sa paaralan.\n\nSa kabila ng mga problemang ito, mayroon ding iba't ibang paraan ang mga estudyante upang makayanan ang academic stress. Para sa ilan, malaking tulong ang pakikipag-usap sa mga kaibigan at pagkakaroon ng komunidad na nagbibigay ng suporta. Mayroon namang mas komportable sa pansamantalang pag-iisa upang makapag-isip at makapagpahinga. Ginagamit din ng ilan ang paglalaro bilang paraan upang pansamantalang makapagpahinga mula sa kanilang mga gawain.\n\nGayunpaman, hindi lamang ang mga estudyante ang may responsibilidad sa pagharap sa problemang ito. Mahalaga rin ang tulong at pag-unawa ng mga guro at paaralan.\n\nIlan sa mga mungkahing ibinahagi ng mga estudyante ay ang mas maayos na pag-aayos ng deadlines sa iba't ibang asignatura upang maiwasan ang sabay-sabay na malalaking proyekto. Mahalaga rin ang pagbibigay ng malinaw na instructions, lalo na kapag maraming gawain ang kailangang tapusin sa iisang panahon.\n\nDagdag pa rito, hinihikayat ang mga guro na maging mas considerate sa kabuuang workload ng mga estudyante. Hindi naman masama ang pagbibigay ng assignments at projects, ngunit mahalagang isaalang-alang kung gaano karami ang iba pang responsibilidad na kailangang tapusin ng mga mag-aaral.\n\nPara naman sa mga estudyante, mahalagang maging organisado sa kanilang mga gawain, iwasan ang pagpapaliban, at matutong humingi ng tulong kapag kinakailangan. Higit sa lahat, hindi dapat matakot na maglaan ng oras para sa pahinga bago muling harapin ang mga kailangang tapusin.\n\nSa huli, ang pagiging matagumpay sa paaralan ay hindi lamang tungkol sa mataas na grado at dami ng natapos na gawain. Mahalaga ring bigyan ng pansin ang kalagayan at kapakanan ng bawat estudyante.\n\nDahil sa likod ng bawat grado ay may isang estudyanteng nagsisikap, napapagod, natututo, at patuloy na lumalaban upang makamit ang kanilang mga pangarap.\n\n>References\n\nLo, J. C., Lee, S. M., Lee, X. K., Sasmita, K., Chee, N. I. Y. N., Tandi, J., Cher, W. S., Gooley, J. J., & Chee, M. W. L. (2018). Sustained benefits of delaying school start time on adolescent sleep and well-being. *Sleep, 41*(6), zsy052. https://doi.org/10.1093/sleep/zsy052\n\nParuthi, S., Brooks, L. J., D’Ambrosio, C., Hall, W. A., Kotagal, S., Lloyd, R. M., Malow, B. A., Maski, K., Nichols, C., Quan, S. F., Rosen, C. L., Troester, M. M., & Wise, M. S. (2016). Recommended amount of sleep for pediatric populations: A consensus statement of the American Academy of Sleep Medicine. *Journal of Clinical Sleep Medicine, 12*(6), 785–786. https://doi.org/10.5664/jcsm.5866\n\nTan, J. S. T., Yatco, M. C. L., Carrera, P. C., Salvador, D. L. A., & Bautista, V. V. (2021). A needs assessment study on the experiences and adjustments of students in a Philippine university: Implications for university mental health. *Philippine Journal of Psychology, 54*(1), 43–81. https://doi.org/10.31710/pjp/0054.03\n\nWorld Health Organization. (2024). *Global school-based student health survey: Philippines 2024 fact sheet*. [Insert the complete official WHO URL here]\n\nThe researchers interviewed 15 students from Dr. Yanga's Colleges, Inc. (DYCI) to gather information about their experiences with academic stress, including its causes, effects, and coping strategies.","layout":"Wide cover","theme":"","font":""},{"title":"Academic Stress, Hamon sa mga Grade 11 Students","cat":"Academic Stress","author":"Jacob Estanislao","time":"A day ago","img":"https://raw.githubusercontent.com/MagoSSQ/Project_Edusulatin-Group4/refs/heads/main/WebAssets/SCHOOL-STRESS-02-D2.gif","url":"","video":"","id":"h1","body":"# Academic Stress, Hamon sa mga Grade 11 Students\n\nSunod-sunod na performance tasks, written works, at deadlines ang ilan sa mga hamong kinakaharap ng mga Grade 11 students. Dahil sa mabigat na academic workload, may mga estudyanteng napupuyat hanggang ala-una ng madaling araw upang matapos ang kanilang mga gawain.\n\nAyon kina Regalado (2024) at Duyo et al. (IJARSCT), kabilang sa mga pangunahing dahilan ng academic stress ang mabigat na workload, mataas na inaasahan sa sarili, at pag-aalala sa grades. Ang kakulangan sa tulog ay maaari ring makaapekto sa kakayahang mag-focus ng mga estudyante at magpalala ng kanilang nararanasang stress.\n\nSa kabila ng academic pressure, nakatutulong ang sapat na pahinga, pakikipag-usap sa mga kaklase, at suporta mula sa mga taong nasa paligid upang maibsan ang stress. Ayon din sa isang pag-aaral noong 2026 na ibinahagi sa ResearchGate, mahalaga ang mga ganitong paraan sa pagharap ng mga kabataan sa academic pressure.\n\nPatuloy na hinaharap ng mga Grade 11 students ang hamon ng pagbabalanse sa kanilang akademikong responsibilidad at personal na kapakanan.\n\n> References\n\nDuyo, A. S., & Suganob, E. T. (2025). Academic stress of public secondary learners in the Philippines. *International Journal of Advanced Research in Science, Communication and Technology, 5*(3). https://doi.org/10.48175/IJARSCT-27538\n\nRegalado, R. A. (2024). Academic stress and coping self-efficacy of senior high school students attending distance learning during the SARS-CoV-2 pandemic. *Malaysian Journal of Learning and Instruction, 21*(1), 39–66. https://doi.org/10.32890/mjli2024.21.1.2\n\nSumaoy, R. C., Urcinado, C. U., Josol, M. E., Ilogon, J. T. B., Vido, E. R., Semblante, M. B., Pecasales, A. F., Parker, A. A., Mutya, M. B., & Maturan, J. R. G. (2026). Academic stress, coping mechanisms, and self-perceived academic performance among senior high school students in Surigao del Sur, Philippines. *International Journal of Research and Innovation in Social Science, 10*(14), 121–128. https://doi.org/10.47772/IJRISS.2026.1014MG0011\n\nThe researchers interviewed 15 students from Dr. Yanga's Colleges, Inc. (DYCI) to gather information about their experiences with academic stress, including its causes, effects, and coping strategies.","layout":"","theme":"","font":""},{"title":"Academic Stress, Nararanasan ng mga Mag-aaral ng DYCI","cat":"Academic Stress","author":"David Dela Cruz","time":"A day ago","img":"https://raw.githubusercontent.com/MagoSSQ/Project_Edusulatin-Group4/refs/heads/main/WebAssets/images%20(1).jpg","url":"","video":"","id":"h2","body":"# Academic Stress, Nararanasan ng mga Mag-aaral ng DYCI\n\nAng academic stress ay isa sa mga karaniwang problemang nararanasan ng mga mag-aaral. Batay sa isinagawang panayam sa 15 estudyante ng Dr. Yanga's Colleges, Inc. (DYCI), kabilang sa mga pangunahing sanhi ng stress ang dami ng takdang-aralin, proyekto, pagsusulit, at iba pang gawaing pampaaralan.\n\nAyon sa mga nakapanayam, nahihirapan silang pamahalaan ang kanilang oras dahil sa sabay-sabay na mga gawain at mataas na inaasahan sa kanilang pag-aaral. Nabanggit din nila ang pagkapagod, kawalan ng gana, at hirap sa pagtuon ng pansin bilang ilan sa mga epekto ng academic stress.\n\nSinusuportahan ito ng pag-aaral ni Regalado (2024), na tumukoy sa mabigat na workload at mataas na inaasahan sa sarili bilang ilan sa mga pangunahing pinagmumulan ng academic stress sa mga senior high school students. Sa isang pag-aaral naman nina Pecasales et al. (2026), natukoy din ang academic workload at performance expectations bilang mga stressor ng mga mag-aaral.\n\nUpang maibsan ang stress, binanggit ng mga nakapanayam ang pagpapahinga, pakikinig sa musika, at pag-aayos ng kanilang mga gawain bilang ilan sa kanilang mga paraan ng pagharap dito. Ipinapakita rin ng pag-aaral nina Pecasales et al. (2026) ang paggamit ng relaxation at iba pang coping strategies sa pagharap sa academic pressure.\n\nSa kabuuan, ipinapakita ng panayam sa 15 estudyante ng DYCI ang mga hamong dulot ng academic stress sa pamamahala ng oras, pagtugon sa mga gawaing pampaaralan, at pagpapanatili ng kanilang kapakanan.\n\n> References\n\nRegalado, R. A. (2024). Academic stress and coping self-efficacy of senior high school students attending distance learning during the SARS-CoV-2 pandemic. Malaysian Journal of Learning and Instruction, 21(1), 39–66. [https://doi.org/10.32890/mjli2024.21.1.2](https://doi.org/10.32890/mjli2024.21.1.2)\n\nPecasales, A. F., Parker, A. A., Urcinado, C. U., Vido, E. R., Maturan, J. R. G., Ilogon, J. T. B., Josol, M. E., Semblante, M. B., Mutya, M. B., & Sumaoy, R. C. (2026). Academic stress, coping mechanisms, and self-perceived academic performance among senior high school students in Surigao Del Sur, Philippines. International Journal of Research and Innovation in Social Science, 10(14), 121–128. [https://doi.org/10.47772/IJRISS.2026.1014MG0011](https://doi.org/10.47772/IJRISS.2026.1014MG0011)\n\nThe researchers interviewed 15 students from Dr. Yanga's Colleges, Inc. (DYCI) to gather information about their experiences with academic stress, including its causes, effects, and coping strategies.","layout":"","theme":"","font":""}],"latest":[{"title":"Academic Stress: Hamon sa Pag-aaral at Pang-araw-araw na Buhay ng mga Estudyante","cat":"Academic Stress","author":"Aljun Villamor German","time":"December 2, 2026","read":"6 min read","excerpt":"Hindi madali ang pagiging estudyante, lalo na kapag maraming school works na kailangang tapusin. Minsan, nagdudulot ng pagod at stress ang dami ng mga gawain.","img":"https://raw.githubusercontent.com/MagoSSQ/Project_Edusulatin-Group4/refs/heads/main/WebAssets/sarahwoo.png","url":"","id":"l0","body":"# Academic Stress: Hamon sa Pag-aaral at Pang-araw-araw na Buhay ng mga Estudyante\n\nHindi madali ang pagiging estudyante, lalo na kapag maraming school works na kailangang tapusin. Minsan, nagdudulot ng pagod at stress ang dami ng mga gawain. May mga pagkakataong nahihirapan ang mga mag-aaral na tukuyin kung alin ang dapat unahin dahil sa magkakasabay na deadlines. Kahit nais nang magpahinga, kailangan pa ring tapusin ang mga gawaing pampaaralan.\n\nAng academic stress ay nararanasan ng maraming estudyante. Ayon kay Ay-ad (2026), may kaugnayan ang academic stress sa pamamahala ng oras at kapakanan ng mga senior high school students. Maaari itong magdulot ng pagod, pag-aalala, at hirap sa pagtuon ng pansin. Sa pag-aaral nina Travero et al. (2025), kabilang sa mga pangunahing sanhi ng academic stress ang pagsusulit, mga inaasahan ng magulang, kakulangan sa maayos na pamamahala ng oras, at mga hinihingi ng mga guro.\n\nDahil sa mga akademikong responsibilidad, may mga pagkakataong masyadong nakatuon ang mga estudyante sa kanilang school works at nakakalimutang magpahinga. Ayon kina Waterhouse at Samra (2026), kabilang sa mga karaniwang paraan ng pagharap ng mga estudyante sa stress ang pagpapahinga, pag-aayos ng mga gawain, at paghahanap ng suporta mula sa ibang tao.\n\nMahalagang matutunan ng mga mag-aaral ang tamang pamamahala ng oras at ang pag-iwas sa labis na pag-pressure sa sarili. Maaari silang maglaan ng oras para sa pahinga at humingi ng tulong kapag nahihirapan. Hindi kailangang maging perpekto sa lahat ng bagay, sapagkat bahagi rin ng pag-aaral ang pagkakaroon ng mga pagkakamali at pagkatuto mula sa mga ito.\n\nAng pagiging estudyante ay hindi lamang tungkol sa pagkakaroon ng mataas na marka. Kasama rin dito ang pagkatuto kung paano harapin ang mga hamon at magpatuloy sa kabila ng mga paghihirap. Bagama't hindi laging maiiwasan ang academic stress, may mga paraan upang mas maayos itong mapangasiwaan.\n\n> References\n\nAy-ad, V. R. (2026). Academic stress, time management, and well-being. American Journal of Human Psychology, 4(2), 37–49. https://doi.org/10.54536/ajhp.v4i2.4847\n\nTravero, A. S., Moner, J. P., & Labastida, M. J. (2025). Academic stress and coping behaviors among social work students in a Philippine state university. Asia Pacific Journal of Social and Behavioral Sciences, 23, 1–12. https://doi.org/10.57200/apjsbs.v23i0.455\n\nWaterhouse, P., & Samra, R. (2026). University students’ coping strategies to manage stress: A scoping review. Educational Review, 78(2), 127–167. https://doi.org/10.1080/00131911.2024.2438888","layout":"","theme":"","font":""},{"title":"Sa Likod ng mga Deadline: Ang Academic Stress ng mga Estudyante","cat":"Academic Stress","author":"Weljhon Fretz","time":"December 2, 2026","read":"5 min read","excerpt":"Ang academic stress ay maaaring maranasan kapag nahihirapan ang mga estudyante na harapin ang mga hinihingi ng kanilang pag-aaral.","img":"https://raw.githubusercontent.com/MagoSSQ/Project_Edusulatin-Group4/refs/heads/main/WebAssets/images.jpg","url":"","id":"l1","body":"# Sa Likod ng mga Deadline: Ang Academic Stress ng mga Estudyante\n\nSa bawat araw ng pagpasok sa paaralan, hindi maiiwasan ng mga estudyante ang iba't ibang gawain. Mula sa mga pagsusulit, proyekto, at takdang-aralin, maraming kailangang tapusin bago ang itinakdang deadline. Dahil dito, may mga mag-aaral na nahihirapang pagsabayin ang kanilang mga responsibilidad sa paaralan at ang oras para sa sarili.\n\nAng academic stress ay maaaring maranasan kapag nahihirapan ang mga estudyante na harapin ang mga hinihingi ng kanilang pag-aaral. Ayon kay Ay-ad (2026), may kaugnayan ang academic stress sa pamamahala ng oras at kapakanan ng mga mag-aaral. Kapag hindi maayos na napapamahalaan ang mga gawain, maaaring maapektuhan ang kanilang pagtuon ng pansin at pang-araw-araw na pag-aaral.\n\nIsa rin sa mga dahilan ng academic stress ang pressure na makakuha ng mataas na marka. Sa pag-aaral nina Travero et al. (2025), kabilang sa mga pinagmumulan ng stress ng mga estudyante ang mga pagsusulit, mga inaasahan ng magulang, at mga gawaing pampaaralan. Dahil sa mga ito, may mga mag-aaral na nakakaramdam ng pagod at pag-aalala habang sinusubukang tapusin ang kanilang mga responsibilidad.\n\nSa kabila ng mga hamong ito, may mga simpleng paraan upang mas maayos na makayanan ang academic stress. Kabilang dito ang paggawa ng schedule, paghahati ng malalaking gawain sa mas maliliit na bahagi, at paglalaan ng oras para sa pahinga. Mahalaga rin ang pagkakaroon ng suporta mula sa pamilya, mga kaibigan, at mga guro upang hindi maramdaman ng mga estudyante na kailangan nilang harapin ang lahat nang mag-isa.\n\nAng pag-aaral ay isang mahalagang bahagi ng buhay ng mga kabataan, ngunit hindi lamang marka ang dapat bigyang-pansin. Mahalaga ring matutunan ang tamang pagharap sa mga hamon, pag-aalaga sa sarili, at paghingi ng tulong kapag kinakailangan. Sa pamamagitan ng maayos na pamamahala ng oras at sapat na suporta, mas nagiging handa ang mga estudyante sa pagharap sa mga responsibilidad sa paaralan.\n\n> References\n\nAy-ad, V. R. (2026). Academic stress, time management, and well-being. American Journal of Human Psychology, 4(2), 37–49. https://doi.org/10.54536/ajhp.v4i2.4847\n\nTravero, A. S., Moner, J. P., & Labastida, M. J. (2025). Academic stress and coping behaviors among social work students in a Philippine state university. Asia Pacific Journal of Social and Behavioral Sciences, 23, 1–12. https://doi.org/10.57200/apjsbs.v23i0.455\n\nWaterhouse, P., & Samra, R. (2026). University students’ coping strategies to manage stress: A scoping review. Educational Review, 78(2), 127–167. https://doi.org/10.1080/00131911.2024.2438888","layout":"","theme":"","font":""},{"title":"PAGOD NA, PERO KAILANGANG LUMABAN: Mga Estudyante, Nagbabahagi ng Karanasan sa Academic Stress","cat":"Academic Stress","author":"John Gabriel C. Mago ","time":"December 1, 2026","read":"8 min read","excerpt":"Hindi madali ang maging estudyante. Sa likod ng bawat mataas na grado ay ang oras na ginugol sa pag-aaral, sunod-sunod na performance tasks, quizzes, at mga deadline na kailangang tapusin.","img":"https://raw.githubusercontent.com/MagoSSQ/Project_Edusulatin-Group4/refs/heads/main/WebAssets/Screenshot%202026-12-03%20052020.png","url":"#post-h0","id":"nfb8wk","body":"","layout":"","theme":"","font":""}],"connections":[{"label":"Mga Dahilan ng Academic Stress","note":"Mga hamon na buhat ng kabataan para sa matataas na grado","aId":"l0","aTitle":"","aUrl":"","bId":"h0","bTitle":"","bUrl":""},{"label":"Paano Naapektuhan ang Kabataan","note":"Mga stress na kinakaharap ng kabataan para sa kanilang deadline at mga pagsusulit","aId":"l1","aTitle":"","aUrl":"","bId":"h1","bTitle":"","bUrl":""}],"trending":[{"title":"#DeadlineSurvival: Biruan sa Social Media, Seryosong Hamon sa Buhay ng mga Mag-aaral","url":"#post-l1"},{"title":"Puyat Is the New Normal? Students Speak Up About the Pressure of Academic Excellence","url":"#post-h0"},{"title":"#SeenZone: Bakit Maraming Estudyante ang Nahihirapang Humingi ng Tulong?","url":"#post-l0"},{"title":"Ngiti sa Silid-Aralan, Pagod sa Likod Nito: Mga Pagsubok na Hindi Nakikita sa Buhay-Estudyante","url":"#post-h2"},{"title":"Kaya Pa Ba, O Pagod Na? Kabataang Estudyante, Humaharap sa Sunod-sunod na Gawain","url":"#post-h0"}],"picks":[{"title":"Academic Stress: Hamon sa Pag-aaral at Pang-araw-araw na Buhay ng mga Estudyante","cat":"Academic","author":"Aljun German Villamor","time":"A day ago","read":"4 min read","img":"https://raw.githubusercontent.com/MagoSSQ/Project_Edusulatin-Group4/refs/heads/main/WebAssets/sarahwoo.png","url":"","id":"p0","body":"Write your story here. Leave a blank line to start a new paragraph.\n\n# Add a heading\n\nUse the Upload button in the editor to place your own photos. Two photos on back-to-back lines sit side by side.\n\n> A pull quote stands out from the text.","layout":"","theme":"","font":""},{"title":"PAGOD NA, PERO KAILANGANG LUMABAN: Mga Estudyante, Nagbabahagi ng Karanasan sa Academic Stress","cat":"Academic","author":"John Gabriel C. Mago","time":"A day ago","read":"8 min read","img":"https://raw.githubusercontent.com/MagoSSQ/Project_Edusulatin-Group4/refs/heads/main/WebAssets/probe-academic-stress.png","url":"#post-h0","id":"p1","body":"Write your story here. Leave a blank line to start a new paragraph.\n\n# Add a heading\n\nUse the Upload button in the editor to place your own photos. Two photos on back-to-back lines sit side by side.\n\n> A pull quote stands out from the text.","layout":"","theme":"","font":"","excerpt":"Hindi madali ang maging estudyante. Sa likod ng bawat mataas na grado ay ang oras na ginugol sa pag-aaral, sunod-sunod na performance tasks, quizzes, at mga deadline na kailangang tapusin."},{"title":"Sa Likod ng mga Deadline: Ang Academic Stress ng mga Estudyante","cat":"Academic","author":"Weljhon Fretz","time":"A day ago","read":"8 min read","img":"https://raw.githubusercontent.com/MagoSSQ/Project_Edusulatin-Group4/refs/heads/main/WebAssets/images.jpg","url":"#post-l1","id":"p2","body":"Write your story here. Leave a blank line to start a new paragraph.\n\n# Add a heading\n\nUse the Upload button in the editor to place your own photos. Two photos on back-to-back lines sit side by side.\n\n> A pull quote stands out from the text.","layout":"","theme":"","font":""},{"title":"Academic Stress, Nararanasan ng mga Mag-aaral ng DYCI","cat":"Academic","author":"David Dela Cruz","time":"A day ago","read":"6 min read","img":"https://raw.githubusercontent.com/MagoSSQ/Project_Edusulatin-Group4/refs/heads/main/WebAssets/images%20(1).jpg","url":"","id":"p3","body":"Write your story here. Leave a blank line to start a new paragraph.\n\n# Add a heading\n\nUse the Upload button in the editor to place your own photos. Two photos on back-to-back lines sit side by side.\n\n> A pull quote stands out from the text.","layout":"","theme":"","font":""}],"videos":[{"title":" Tinig ng Kabataan Radio 97.10 (EDUSULATIN) Gr. 11","desc":"🎙️ SA LIKOD NG MGA GRADES: Academic Stress sa Buhay-Estudyante\n\nSa likod ng bawat grado, performance task, at deadline ay may mga estudyanteng patuloy na nagsisikap sa kabila ng pagod at pressure. Sa pamamagitan ng panayam sa 15 estudyante mula sa Dr. Yanga's Colleges, Inc. (DYCI), tatalakayin natin ang mga dahilan, epekto, at paraan ng pagharap sa academic stress, pati na rin ang mga posibleng solusyon upang magkaroon ng mas maayos at balanseng learning environment.\n\nDahil ang edukasyon ay hindi lamang tungkol sa pagkamit ng mataas na grado, kundi pati na rin sa kapakanan ng bawat mag-aaral.","url":"https://www.youtube.com/watch?v=CCuj6FBoCqI","img":"https://raw.githubusercontent.com/MagoSSQ/Project_Edusulatin-Group4/refs/heads/main/WebAssets/Screenshot%202026-12-02%20204222.png"}],"foot":[{"title":"Pages","links":"About | #\nNews | #latest\nAuthors | #team"},{"title":"Categories","links":"Business | #\nTech | #\nSports | #\nPolitics | #"},{"title":"Resources","links":"Privacy Policy | #\nAdvertise | #\nTerms | #"}],"sections":{"latest":"Latest news","trending":"Trending","connected":"Connected coverage","team":"Staff writers","picks":"Editor’s pick","videos":"Our videos"},"teams":[{"title":"Senior Head of Publishing","style":"Featured","members":[{"name":"John Gabriel C. Mago","role":"Senior Head | News Editorial and Publication","bio":"Leads news production, writes and develops articles, verifies information, oversees headline publication, and manages editorial layout.","img":"https://raw.githubusercontent.com/MagoSSQ/Project_Edusulatin-Group4/refs/heads/main/WebAssets/gab.png","links":"Email | magogabriel15@gmail.com\nFaceBook| https://www.facebook.com/mago.johngabriel\nYoutube | https://www.youtube.com/watch?v=CCuj6FBoCqI"}]},{"title":"Writers & reporters","style":"Grid","members":[{"name":"Aljun German Villamor","role":"News Article Writer","bio":"Researches, writes, and develops factual news articles with clarity and journalistic accuracy.","img":"https://raw.githubusercontent.com/MagoSSQ/Project_Edusulatin-Group4/refs/heads/main/WebAssets/aljun.png","links":"FaceBook | https://www.facebook.com/aljun.villamor.german"},{"name":"David Dela Cruz","role":"News Article Writer","bio":"Produces well-structured news reports covering relevant issues and current developments.","img":"https://raw.githubusercontent.com/MagoSSQ/Project_Edusulatin-Group4/refs/heads/main/WebAssets/david.png","links":"FaceBook | https://www.facebook.com/david.dela.cruz.288720"},{"name":"Jacob Estanislao","role":"News Article Writer","bio":"Gathers information and transforms verified sources into informative and engaging articles.","img":"https://raw.githubusercontent.com/MagoSSQ/Project_Edusulatin-Group4/refs/heads/main/WebAssets/jacob.png","links":"FaceBook | https://www.facebook.com/JacobEstanisla0"},{"name":"Weljhon Fretz","role":"News Article Writer","bio":"Develops compelling news stories while ensuring accuracy, coherence, and editorial quality.","img":"https://raw.githubusercontent.com/MagoSSQ/Project_Edusulatin-Group4/refs/heads/main/WebAssets/weljhon.png","links":"FaceBook | https://www.facebook.com/weljhon.fretz"}]}],"media":{},"_published":true}</script>
+<script>
+const P=(s,h)=>`https://picsum.photos/seed/${s}/${h||900}/600`;
+const DEFAULT={
+site:{name:"News24",tagline:"Independent reporting, videos and stories from our newsroom.",title:"News24",accent:"#ffd400",accent2:"#e5372b",dark:"#17181d",subscribeUrl:"mailto:hello@example.com",subscribeTitle:"Get the news first. Subscribe to our latest updates.",subscribeBtn:"Subscribe now",topBtn:"Subscribe",topBtnUrl:"#subscribe",email:"hello@example.com",copyright:"© 2026 News24. All rights reserved.",logoScale:100,logoHeight:34,logoGap:12},
+topLogos:[],
+nav:[{label:"Latest",url:"#latest"},{label:"Connected",url:"#connected"},{label:"Team",url:"#team"},{label:"Editor’s pick",url:"#picks"},{label:"Videos",url:"#videos"},{label:"About",url:"#footer"}],
+hero:[
+{title:"Exploring the intricacies of markets, money and global economies",cat:"Economy",author:"Kristin Watson",time:"1 hour ago",img:P("market"),url:"",video:""},
+{title:"A journey through colour, texture and trends",cat:"Style",author:"Leslie Aria",time:"3 hours ago",img:P("style"),url:"",video:""},
+{title:"Inspiring creativity and fostering artistic expression",cat:"Art",author:"Marvin Roy",time:"5 hours ago",img:P("art"),url:"",video:""}],
+latest:[
+{title:"Global leaders unite to address the climate crisis",cat:"World",author:"Kristin Watson",time:"April 24, 2026",read:"6 min read",excerpt:"Amid escalating tensions and humanitarian crises, leaders convened to address the climate emergency.",img:P("climate",500),url:"#"},
+{title:"Cybersecurity experts warn of increased threats",cat:"Tech",author:"Hawkings Alex",time:"April 24, 2026",read:"5 min read",excerpt:"A stark reminder of the need to strengthen cybersecurity frameworks and stay vigilant.",img:P("cyber",500),url:"#"},
+{title:"Athlete achieves historic win at world championships",cat:"Sports",author:"Marvin Roy",time:"April 23, 2026",read:"4 min read",excerpt:"A landmark achievement that signifies exceptional prowess and dedication.",img:P("sport",500),url:"#"},
+{title:"Breaking news in chemistry and materials science",cat:"Science",author:"Leslie Aria",time:"April 22, 2026",read:"7 min read",excerpt:"From novel compounds to pioneering advances in nanotechnology and biomaterials.",img:P("science",500),url:"#"}],
+connections:[
+{label:"Policy & Markets",note:"How global climate commitments are reshaping energy investments and market forecasts.",aId:"l0",aTitle:"",aUrl:"",bId:"h0",bTitle:"",bUrl:""}
+],
+trending:[{title:"Tech giants unveil plans for next-generation AI assistants",url:"#"},{title:"Government faces backlash over proposed tax reform",url:"#"},{title:"Community health initiative launches campaign",url:"#"},{title:"Candidates gear up for a highly contested race",url:"#"},{title:"Entertainment industry mourns loss of an iconic actor",url:"#"}],
+staff:[
+{name:"Kristin Watson",role:"Senior Writer",bio:"Covers economy and global markets.",img:"",links:"Email | mailto:kristin@example.com\nX | https://x.com\nArticles | #"},
+{name:"Marvin Roy",role:"Journalist",bio:"Field reporter on politics and sport.",img:"",links:"Email | mailto:marvin@example.com\nLinkedIn | https://linkedin.com"},
+{name:"Leslie Aria",role:"Publisher",bio:"Leads culture, style and art coverage.",img:"",links:"Email | mailto:leslie@example.com\nInstagram | https://instagram.com"},
+{name:"Hawkings Alex",role:"Content Writer",bio:"Writes about tech and cybersecurity.",img:"",links:"Email | mailto:alex@example.com\nWebsite | https://example.com"}],
+picks:[
+{title:"Legendary rock musician rocks New York",cat:"Events",author:"Olive Castillo",time:"3 hours ago",read:"4 min read",img:P("rock",600),url:"#"},
+{title:"Renowned designer stuns at fashion show",cat:"Fashion",author:"Sumaya Oneill",time:"1 hour ago",read:"10 min read",img:P("fashion",800),url:"#"},
+{title:"Airport unveils major upgrades for travellers",cat:"Travel",author:"Adem Barnes",time:"12 hours ago",read:"8 min read",img:P("airport",600),url:"#"},
+{title:"New construction project promises to change the city",cat:"Business",author:"Diane Lara",time:"2 days ago",read:"6 min read",img:P("city",600),url:"#"}],
+videos:[
+{title:"Our latest report, on video",desc:"Replace this with your YouTube link.",url:"https://www.youtube.com/watch?v=aqz-KE-bpKQ",img:""},
+{title:"Behind the story",desc:"Paste any YouTube URL — thumbnail loads automatically.",url:"https://www.youtube.com/watch?v=aqz-KE-bpKQ",img:""},
+{title:"Weekly news roundup",desc:"Add as many videos as you want.",url:"https://www.youtube.com/watch?v=aqz-KE-bpKQ",img:""}],
+foot:[{title:"Pages",links:"About | #\nNews | #latest\nAuthors | #team"},{title:"Categories",links:"Business | #\nTech | #\nSports | #\nPolitics | #"},{title:"Resources",links:"Privacy Policy | #\nAdvertise | #\nTerms | #"}],
+sections:{latest:"Latest news",trending:"Trending",connected:"Connected coverage",team:"Staff writers",picks:"Editor’s pick",videos:"Our videos"}
+};
+const uid=()=>Math.random().toString(36).slice(2,8);
+const BODY="Write your story here. Leave a blank line to start a new paragraph.\n\n# Add a heading\n\nUse the Upload button in the editor to place your own photos. Two photos on back-to-back lines sit side by side.\n\n> A pull quote stands out from the text.";
+["hero","latest","picks"].forEach(k=>DEFAULT[k].forEach((x,i)=>{x.id=k[0]+i;x.url="";x.body=BODY;x.layout="";x.theme="";x.font="";if(k==="hero"&&x.video==null)x.video=""}));
+DEFAULT.teams=[{title:"Editorial leadership",style:"Featured",members:DEFAULT.staff.slice(0,1)},{title:"Writers & reporters",style:"Grid",members:DEFAULT.staff.slice(1)}];
+delete DEFAULT.staff;DEFAULT.media={};DEFAULT.nav.forEach(n=>n.sub="");DEFAULT.nav[0].sub="Europe | #\nAsia | #\nAmericas | #";
+const ensure=d=>{
+ ["hero","latest","picks"].forEach(k=>(d[k]||[]).forEach(p=>{if(!p.id)p.id=uid()}));
+ if(!Array.isArray(d.topLogos))d.topLogos=[];
+ if(!Array.isArray(d.connections))d.connections=[];
+ if(d.site.logoScale==null)d.site.logoScale=100;
+ if(d.site.logoHeight==null)d.site.logoHeight=34;
+ if(d.site.logoGap==null)d.site.logoGap=12;
+ if(!d.sections.connected)d.sections.connected="Connected coverage";
+};
+const posts=()=>["hero","latest","picks"].flatMap(k=>D[k]||[]);
+const R=u=>u&&String(u).startsWith("media:")?(D.media[u.slice(6)]||""):u;
+const PU=x=>x.url||"#post-"+x.id;
+const POSTF=[["title","Headline","area"],["cat","Category"],["author","Author"],["time","Date / time"],["read","Read time"],["excerpt","Short summary","area"],["img","Cover image","img"],["url","Custom link (blank = open the article page)","link"],["layout","Article layout","sel",["Sidebar","Wide cover"]],["theme","Article theme","sel",["Light","Dark"]],["font","Article font","sel",["Sans","Serif"]],["body","Article text","body"]];
+const HEROF=[["title","Headline","area"],["cat","Category"],["author","Author"],["time","Date / time"],["video","Video player link (YouTube or .mp4 — overrides link)"],["img","Cover image (blank = auto YouTube thumbnail)","img"],["url","Custom link (if not a video)","link"],["layout","Article layout","sel",["Sidebar","Wide cover"]],["theme","Article theme","sel",["Light","Dark"]],["font","Article font","sel",["Sans","Serif"]],["body","Article text","body"]];
+const SCHEMA=[
+{k:"site",t:"obj",label:"Site & colours",f:[["name","Site name"],["title","Browser tab title"],["tagline","Tagline","area"],["accent","Accent colour","color"],["accent2","Second accent","color"],["dark","Dark sections","color"],["topBtn","Top button label"],["topBtnUrl","Top button link","link"],["subscribeTitle","Subscribe heading","area"],["subscribeBtn","Subscribe button label"],["subscribeUrl","Subscribe button link (url or mailto:)"],["email","Contact email"],["copyright","Copyright line"]]},
+{k:"sections",t:"obj",label:"Section titles",f:[["latest","Latest news"],["trending","Trending"],["connected","Connected coverage"],["team","Team"],["picks","Editor’s pick"],["videos","Videos"]]},
+{k:"nav",t:"list",label:"Menu (any item can have a dropdown)",ti:"label",f:[["label","Label"],["url","Link","link"],["sub","Dropdown links — one per line: Label | link (optional)","area"]]},
+{k:"hero",t:"list",label:"Hero stories (first 3 shown)",ti:"title",f:HEROF},
+{k:"latest",t:"list",label:"Latest news",ti:"title",f:POSTF},
+{k:"trending",t:"list",label:"Trending list",ti:"title",f:[["title","Headline","area"],["url","Link","link"]]},
+{k:"teams",t:"list",label:"Team sections",ti:"title",f:[["title","Section title (e.g. Head, Editors, Staff)"],["style","Panel style","sel",["Featured","Grid","Compact"]]],sub:{k:"members",label:"Members",ti:"name",f:[["name","Name"],["role","Role"],["bio","Short bio","area"],["img","Photo (blank = initials)","img"],["links","Buttons — one per line: Label | link","area"]]}},
+{k:"picks",t:"list",label:"Editor’s picks",ti:"title",f:POSTF},
+{k:"videos",t:"list",label:"YouTube videos",ti:"title",f:[["title","Title"],["desc","Description","area"],["url","YouTube or .mp4 link"],["img","Custom thumbnail (optional)","img"]]},
+{k:"foot",t:"list",label:"Footer columns",ti:"title",f:[["title","Column title"],["links","Links — one per line: Label | link","area"]]}
+];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const clone=o=>JSON.parse(JSON.stringify(o));
+let D=clone(DEFAULT),PUB=false;
+function load(){
+ try{const e=JSON.parse($("#site-data").textContent);if(e){PUB=!!e._published;delete e._published;D=merge(e)}}catch(x){}
+ try{const s=JSON.parse(localStorage.getItem("newsroom-data"));if(s&&(!PUB||location.hash==="#edit"))D=merge(s)}catch(x){}
+}
+function merge(x){const d=clone(DEFAULT);if(x.staff&&!x.teams)x.teams=[{title:"Staff writers",style:"Grid",members:x.staff}];for(const k in x)if(k in d)d[k]=Array.isArray(d[k])?x[k]:{...d[k],...x[k]};if(!Array.isArray(d.teams))d.teams=[];if(!Array.isArray(d.topLogos))d.topLogos=[];if(!Array.isArray(d.connections))d.connections=[];ensure(d);return d}
+function save(){try{localStorage.setItem("newsroom-data",JSON.stringify(D))}catch(x){toast("Browser storage is full — export your JSON now")}}
+const toast=t=>{const e=$("#toast");e.textContent=t;e.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display="none",2200)};
+const hue=s=>[...String(s)].reduce((a,c)=>a*31+c.charCodeAt(0)>>>0,7)%360;
+const bg=(u,seed)=>R(u)?`style="background-image:url('${esc(R(u))}')"`:`style="background-image:linear-gradient(135deg,hsl(${hue(seed)} 55% 38%),hsl(${(hue(seed)+50)%360} 60% 22%))"`;
+const ytid=u=>(String(u).match(/(?:v=|youtu\.be\/|embed\/|shorts\/|live\/)([\w-]{11})/)||[])[1];
+const isVidFile=u=>/\.(mp4|webm|ogg)(\?.*)?$/i.test(String(u||"").trim());
+const lines=t=>String(t||"").split("\n").map(l=>l.split("|").map(x=>x.trim())).filter(a=>a[0]).map(([l,u])=>({l,u:u||"#"}));
+const ext=u=>/^https?:/.test(u)?' target="_blank" rel="noopener"':"";
+const A=(u,c,h)=>`<a class="${c}" href="${esc(u)}"${ext(u)}>${h}</a>`;
+let EDIT=false;
+const H=u=>`href="${esc(u)}"${ext(u)}`;
+const X=(s,i,j)=>EDIT?`<span class="x" role="button" title="Delete" data-del="${s}:${i}${j!=null?":"+j:""}">✕</span>`:"";
+const sec=(id,t,inner)=>inner?`<section id="${id}"><div class="shead"><h2 class="sec">${esc(t)}</h2></div>${inner}</section>`:"";
+function openVideoModal(rawUrl){
+ const u=String(rawUrl||"").trim();
+ const id=ytid(u);
+ if(id){
+  $("#modal").innerHTML=`<div class="box"><button>Close</button><iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>`;
+  $("#modal").classList.add("on");
+  return;
+ }
+ if(isVidFile(u)||/^https?:\/\//.test(u)){
+  $("#modal").innerHTML=`<div class="box"><button>Close</button><video src="${esc(u)}" controls autoplay playsinline></video></div>`;
+  $("#modal").classList.add("on");
+  return;
+ }
+ toast("No valid YouTube or video URL found");
+}
+function md(t){const out=[];let g=[];const fl=()=>{if(g.length){out.push(`<div class="gal g${Math.min(g.length,3)}">${g.join("")}</div>`);g=[]}};
+ const im=l=>{const m=l.match(/^!\[(.*?)\]\((.+?)\)$/);return m&&`<figure><img src="${esc(R(m[2].trim()))}" alt="${esc(m[1])}">${m[1]?`<figcaption>${esc(m[1])}</figcaption>`:""}</figure>`};
+ const inl=s=>esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/\*(.+?)\*/g,"<i>$1</i>").replace(/\[(.+?)\]\((.+?)\)/g,(m,a,u)=>A(u.replace(/&amp;/g,"&"),"",a));
+ String(t||"").split(/\n\s*\n/).forEach(b=>{b=b.trim();if(!b)return;const ls=b.split("\n").map(l=>l.trim());
+  if(ls.every(l=>im(l))){ls.forEach(l=>g.push(im(l)));return}
+  fl();let m;
+  if(m=b.match(/^(#{1,2}) (.+)/))out.push(`<h${m[1].length+1}>${inl(m[2])}</h${m[1].length+1}>`);
+  else if(b[0]===">")out.push(`<blockquote>${inl(b.replace(/^>\s?/gm,""))}</blockquote>`);
+  else if(m=b.match(/^\[youtube\]\((.+?)\)$/)){const id=ytid(m[1]);out.push(id?`<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/${id}" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>`:"")}
+  else if(m=b.match(/^\[button: (.+?)\]\((.+?)\)$/))out.push(`<p>${A(m[2],"btn",esc(m[1]))}</p>`);
+  else if(b==="---")out.push("<hr>");
+  else out.push(`<p>${inl(b).replace(/\n/g,"<br>")}</p>`)});
+ fl();return out.join("")}
+const panel=(m,gi,j)=>`<article class="pc">${X("teams",gi,j)}<div class="ph bg" ${bg(m.img,m.name)}>${m.img?"":esc(String(m.name).split(/\s+/).map(w=>w[0]).slice(0,2).join(""))}</div><div class="in"><h3>${esc(m.name)}</h3><div class="role">${esc(m.role)}</div><p>${esc(m.bio)}</p><div class="links">${lines(m.links).map(l=>A(l.u,"",esc(l.l))).join("")}</div></div></article>`;
+function resolveConnSide(c,side){
+ const id=c[side+"Id"];
+ const p=id&&posts().find(x=>x.id===id);
+ if(p){
+  const vidId=p.video?ytid(p.video):"";
+  const thumb=p.img||(vidId?`https://img.youtube.com/vi/${vidId}/hqdefault.jpg`:"");
+  return{title:c[side+"Title"]||p.title,cat:p.cat||"Story",meta:[p.author,p.time].filter(Boolean).join(" · "),img:thumb,url:PU(p)};
+ }
+ if(c[side+"Title"]||c[side+"Url"]){
+  return{title:c[side+"Title"]||"Linked topic",cat:"Topic",meta:"",img:"",url:c[side+"Url"]||"#!"};
+ }
+ return null;
+}
+function renderConnections(){
+ const list=(D.connections||[]).map((c,i)=>({c,i,a:resolveConnSide(c,"a"),b:resolveConnSide(c,"b")})).filter(x=>x.a&&x.b);
+ if(!list.length)return"";
+ return list.map(({c,i,a,b})=>{
+  const node=n=>`<a class="conn-node" ${H(n.url)}><div class="bg" ${bg(n.img,n.title)}></div><div><span class="cat">${esc(n.cat)}</span><h3>${esc(n.title)}</h3>${n.meta?`<span class="meta">${esc(n.meta)}</span>`:""}</div></a>`;
+  return`<article class="conn-card">${X("connections",i)}<div class="conn-head"><span class="conn-badge"><i>⇄</i> ${esc(c.label||"Connected topics")}</span>${c.note?`<p class="conn-note">${esc(c.note)}</p>`:""}</div><div class="conn-pair">${node(a)}<div class="conn-bridge" aria-hidden="true"><span>⇄</span></div>${node(b)}</div></article>`;
+ }).join("");
+}
+function renderTopLogos(){
+ const list=(D.topLogos||[]).filter(x=>x&&x.img&&R(x.img));
+ if(!list.length)return"";
+ const baseH=Math.max(16,Math.min(120,Number(D.site.logoHeight)||34));
+ const scale=Math.max(25,Math.min(250,Number(D.site.logoScale)||100))/100;
+ const h=Math.round(baseH*scale*10)/10;
+ const gap=Math.max(0,Math.min(60,Number(D.site.logoGap)??12));
+ const hasMulti=list.length>=2;
+ const wrapStyle=`gap:${gap}px;${hasMulti?`padding:2px ${Math.max(4,Math.round(gap*0.65))}px 2px 0;border-right:1px solid rgba(255,255,255,.16);margin-right:2px`:""}`;
+ const imgs=list.map(x=>{
+  const itemScale=x.scale?Math.max(25,Math.min(250,Number(x.scale)))/100:1;
+  const ih=Math.round(h*itemScale*10)/10;
+  const imgTag=`<img src="${esc(R(x.img))}" alt="${esc(x.alt||"Logo")}" style="height:${ih}px">`;
+  return x.url?`<a href="${esc(x.url)}"${ext(x.url)} style="display:inline-flex;align-items:center">${imgTag}</a>`:imgTag;
+ }).join("");
+ return`<div class="top-logos${hasMulti?" multi":""}" style="${wrapStyle}">${imgs}</div>`;
+}
+function shell(c){const s=D.site;
+ const nav=D.nav.map(n=>{const sb=lines(n.sub);return sb.length?`<div class="dd">${A(n.url||"#!","",esc(n.label)+" ▾")}<div class="menu">${sb.map(l=>A(l.u,"",esc(l.l))).join("")}</div></div>`:A(n.url||"#!","",esc(n.label))}).join("");
+ const ft=D.foot.map(c=>`<div><h4>${esc(c.title)}</h4>${lines(c.links).map(l=>A(l.u,"",esc(l.l))).join("")}</div>`).join("");
+ return`<header class="top"><div class="wrap"><div class="top-brand">${renderTopLogos()}<a class="logo" href="#home">${esc(s.name)}<i>.</i></a></div><nav>${nav}</nav>${A(s.topBtnUrl||"#!","sub",esc(s.topBtn))}</div></header>${c}<footer id="footer"><div class="wrap"><div class="fg"><div><div class="logo" style="color:#fff;font-size:24px">${esc(s.name)}<i>.</i></div><p>${A("mailto:"+s.email,"",esc(s.email))}</p></div>${ft}</div><div class="copy">${esc(s.copyright)}</div></div></footer>`}
+function home(){const s=D.site,S=D.sections,hv=D.hero.slice(0,3);
+ const hero=hv.length?`<div class="hero n${hv.length}">${hv.map((x,i)=>{
+  const hasVid=String(x.video||"").trim().length>0;
+  const vidId=hasVid?ytid(x.video):"";
+  const thumb=x.img||(vidId?`https://img.youtube.com/vi/${vidId}/hqdefault.jpg`:"");
+  const inner=`${X("hero",i)}<span class="cat">${esc(x.cat)}</span><h3>${esc(x.title)}</h3><span class="meta">${esc(x.author)} · ${esc(x.time)}</span>`;
+  return hasVid
+   ?`<button type="button" class="hc bg is-vid" data-hv="${i}" ${bg(thumb,x.title)}>${inner}</button>`
+   :`<a class="hc bg" ${bg(thumb,x.title)} ${H(PU(x))}>${inner}</a>`;
+ }).join("")}</div>`:"";
+ const lat=D.latest.map((x,i)=>`<article class="row">${X("latest",i)}<a class="bg" ${bg(x.img,x.title)} ${H(PU(x))} aria-label="${esc(x.title)}"></a><div><span class="cat">${esc(x.cat)}</span><h3><a ${H(PU(x))}>${esc(x.title)}</a></h3><p>${esc(x.excerpt)}</p><span class="meta">${esc(x.author)} · ${esc(x.time)} · ${esc(x.read)}</span></div></article>`).join("");
+ const tr=D.trending.map(x=>A(x.url,"",esc(x.title))).join("");
+ const latS=lat||tr?`<section id="latest"><div class="shead"><h2 class="sec">${esc(S.latest)}</h2></div><div class="lat${tr&&lat?"":" solo"}"><div>${lat}</div>${tr?`<aside class="trend"><h3>${esc(S.trending)}</h3>${tr}</aside>`:""}</div></section>`:"";
+ const connHtml=renderConnections();
+ const connS=connHtml?sec("connected",S.connected||"Connected coverage",`<div class="conn-list">${connHtml}</div>`):"";
+ const tm=(D.teams||[]).map((g,gi)=>(g.members&&g.members.length)?`<div class="tgrp">${g.title?`<h3 class="gt">${esc(g.title)}</h3>`:""}<div class="tg ${String(g.style||"Grid").toLowerCase()}">${g.members.map((m,j)=>panel(m,gi,j)).join("")}</div></div>`:"").join("");
+ const pv=D.picks,flat=pv.length<3||pv.length>4;
+ const pk=pv.map((x,i)=>`<a class="ec${!flat&&i==1?" big":""}" ${H(PU(x))}>${X("picks",i)}<div class="bg" ${bg(x.img,x.title)}></div><span class="cat">${esc(x.cat)}</span><h3>${esc(x.title)}</h3><span class="meta">${esc(x.author)} · ${esc(x.time)} · ${esc(x.read)}</span></a>`).join("");
+ const ed=pk?`<div class="ed" id="picks"><div class="wrap"><section><div class="shead"><h2 class="sec">${esc(S.picks)}</h2></div><div class="eg${flat?" flat":""}">${pk}</div></section></div></div>`:`<div style="height:60px"></div>`;
+ const vd=D.videos.map((x,i)=>{const id=ytid(x.url),th=x.img||(id?`https://img.youtube.com/vi/${id}/hqdefault.jpg`:"");return`<button type="button" class="vc" data-v="${i}">${X("videos",i)}<div class="bg" ${bg(th,x.title)}></div><div class="in"><h3>${esc(x.title)}</h3><p>${esc(x.desc)}</p></div></button>`}).join("");
+ return`<div class="wrap"><h1 class="mast">${esc(s.name)}</h1><p class="tag">${esc(s.tagline)}</p>${hero}${latS}${connS}${sec("team",S.team,tm)}</div>${pk?ed.replace('class="ed"','class="ed" style="margin-top:60px"'):ed}<div class="wrap">${vd?sec("videos",S.videos,`<div class="vg">${vd}</div>`).replace("<section","<section style=\"padding-top:0\""):""}<div class="news" id="subscribe"><h2>${esc(s.subscribeTitle)}</h2><form onsubmit="event.preventDefault();window.open('${esc(s.subscribeUrl)}','_blank')"><input type="email" placeholder="Enter your email" aria-label="Email"><button>${esc(s.subscribeBtn)}</button></form></div></div>`}
+function article(p){const wide=p.layout==="Wide cover";
+ const linked=[];
+ (D.connections||[]).forEach(c=>{
+  if(c.aId===p.id){const target=resolveConnSide(c,"b");if(target)linked.push({...target,tag:c.label||"Connected"})}
+  else if(c.bId===p.id){const target=resolveConnSide(c,"a");if(target)linked.push({...target,tag:c.label||"Connected"})}
+ });
+ const linkedUrls=new Set(linked.map(x=>x.url));
+ const fallbackRel=posts().filter(x=>x!==p&&!linkedUrls.has(PU(x))).slice(0,Math.max(0,3-linked.length)).map(x=>({title:x.title,cat:x.cat,img:x.img,url:PU(x),tag:""}));
+ const rel=[...linked,...fallbackRel];
+ let sv=false;try{sv=JSON.parse(localStorage.getItem("nr-saved")||"[]").includes(p.id)}catch(e){}
+ const meta=`${esc(p.author)} · ${esc(p.time)}${p.read?" · "+esc(p.read):""}`;
+ const body=`<div class="body">${md(p.body)}</div><div class="abtns"><button class="btn" data-act="save">${sv?"Saved ✓":"Save this article"}</button><button class="btn alt" data-act="share">Share</button></div>`;
+ const rl=rel.length?`<aside class="rel"><h3>Related articles</h3>${rel.map(x=>`<a class="rc" ${H(x.url)}><div class="bg" ${bg(x.img,x.title)}></div><div>${x.tag?`<span class="conn-tag">⇄ ${esc(x.tag)}</span>`:""}<b>${esc(x.title)}</b><span class="meta">${esc(x.cat)}</span></div></a>`).join("")}</aside>`:"";
+ const cls=`artpage ${p.theme==="Dark"?"dark":""} ${p.font==="Serif"?"serif":""}`;
+ if(wide)return`<div class="${cls}"><div class="cov bg" ${bg(p.img,p.title)}><div class="wrap"><a class="back" href="#home" style="color:#fff">← Back to home</a><br><span class="cat">${esc(p.cat)}</span><h1>${esc(p.title)}</h1><span class="meta">${meta}</span></div></div><div class="wrap narrow">${body}${rl}</div></div>`;
+ return`<div class="${cls}"><div class="wrap"><a class="back" href="#home">← Back to home</a><br><span class="cat">${esc(p.cat)}</span><h1>${esc(p.title)}</h1><span class="meta">${meta}</span><div class="ag"><article>${R(p.img)?`<img class="cv" src="${esc(R(p.img))}" alt="">`:""}${body}</article>${rl}</div></div></div>`}
+function render(){const s=D.site,r=document.documentElement.style;r.setProperty("--ac",s.accent);r.setProperty("--ac2",s.accent2);r.setProperty("--dark",s.dark);
+ const m=location.hash.match(/^#post-(\w+)/),p=m&&posts().find(x=>x.id===m[1]);
+ document.title=p?`${p.title} — ${s.title}`:s.title;$("#app").innerHTML=shell(p?article(p):home())}
+$("#app").addEventListener("click",e=>{const t=e.target,x=t.closest(".x");
+ if(x){e.preventDefault();e.stopPropagation();const[s,i,j]=x.dataset.del.split(":");if(!confirm("Delete this? The layout will adjust automatically."))return;(j!==undefined?D[s][i].members:D[s]).splice(+(j??i),1);render();save();reopen();return}
+ const a=t.closest("[data-act]");
+ if(a){const p=posts().find(x=>"#post-"+x.id===location.hash);if(a.dataset.act==="share"){const u=location.href;navigator.share?navigator.share({title:p?.title,url:u}).catch(()=>{}):navigator.clipboard?.writeText(u).then(()=>toast("Link copied"))}
+  else if(p){try{let l=JSON.parse(localStorage.getItem("nr-saved")||"[]");l=l.includes(p.id)?l.filter(i=>i!==p.id):[...l,p.id];localStorage.setItem("nr-saved",JSON.stringify(l));a.textContent=l.includes(p.id)?"Saved ✓":"Save this article"}catch(x){}}return}
+ const hv=t.closest("[data-hv]");if(hv){openVideoModal(D.hero[hv.dataset.hv]?.video);return}
+ const v=t.closest(".vc");if(!v)return;openVideoModal(D.videos[v.dataset.v]?.url)});
+$("#modal").addEventListener("click",e=>{if(e.target.id==="modal"||e.target.tagName==="BUTTON"){$("#modal").classList.remove("on");$("#modal").innerHTML=""}});
+/* ---------- editor ---------- */
+const AT=(d,f)=>`data-s="${d.s}" data-i="${d.i??""}"${d.sub?` data-sub="${d.sub}" data-j="${d.j??""}"`:""}${f?` data-f="${f}"`:""}`;
+const pick=()=>`<select data-pick><option value="">Pick…</option><optgroup label="Sections on this page">${["latest","connected","team","picks","videos","subscribe"].map(x=>`<option value="#${x}">${x}</option>`).join("")}</optgroup><optgroup label="Article pages">${posts().map(p=>`<option value="#post-${p.id}">${esc(String(p.title).slice(0,36))}</option>`).join("")}</optgroup><option value="#!">Nothing (stay put)</option></select>`;
+function fld(d,[f,l,t,o],v){const a=AT(d,f);
+ if(t==="area")return`<label>${l}</label><textarea ${a}>${esc(v)}</textarea>`;
+ if(t==="body")return`<label>${l}</label><textarea ${a} style="min-height:240px">${esc(v)}</textarea><div class="acts"><button class="mini" data-bodyup>🖼 Upload image &amp; insert</button></div><p class="hint">Blank line = new paragraph. <code># Heading</code> <code>&gt; quote</code> <code>**bold**</code> <code>[link text](url)</code> <code>[youtube](url)</code> <code>[button: Label](url)</code> <code>---</code>. Images on back-to-back lines sit side by side.</p>`;
+ if(t==="color")return`<label>${l}</label><input type="color" ${a} value="${esc(v)}">`;
+ if(t==="sel")return`<label>${l}</label><select ${a}><option value="">Default</option>${o.map(x=>`<option${x===v?" selected":""}>${x}</option>`).join("")}</select>`;
+ if(t==="link")return`<label>${l}</label><div class="ir"><input ${a} value="${esc(v)}" placeholder="https://… or pick →">${pick()}</div>`;
+ if(t==="img")return`<label>${l}</label><div class="ir"><input ${a} value="${esc(v)}" placeholder="https://… or upload"><button class="mini" data-up>Upload</button></div>`;
+ return`<label>${l}</label><input ${a} value="${esc(v)}">`}
+function items(def,L,base){return L.map((it,k)=>{const d=base.sub?{...base,j:k}:{s:base.s,i:k};
+ return`<details class="item"><summary>${esc(String(it[def.ti]||"Untitled").slice(0,42))}</summary><div class="ib">${def.f.map(f=>fld(d,f,it[f[0]])).join("")}${def.sub?`<details class="item" style="background:#fff"><summary>${def.sub.label} (${it[def.sub.k].length})</summary><div class="ib">${items(def.sub,it[def.sub.k],{s:def.k,i:k,sub:def.sub.k})}</div></details>`:""}<div class="acts">${[["up","↑"],["dn","↓"],["del","Delete"]].map(([m,l])=>`<button class="mini" data-m="${m}" ${AT(d)}>${l}</button>`).join("")}</div></div></details>`}).join("")+`<div class="acts"><button class="mini" data-m="add" ${AT(base)}>+ Add ${base.sub?"member":"item"}</button></div>`}
+function postSelectOptions(selectedId){
+ const groups=[["Hero stories",D.hero||[]],["Latest news",D.latest||[]],["Editor’s picks",D.picks||[]]];
+ return`<option value="">— Custom topic / external URL —</option>`+groups.map(([grp,arr])=>arr.length?`<optgroup label="${grp}">${arr.map(p=>`<option value="${p.id}"${p.id===selectedId?" selected":""}>${esc(String(p.title||"Untitled").slice(0,48))}</option>`).join("")}</optgroup>`:"").join("");
+}
+function connectionsSection(){
+ const list=D.connections||[];
+ const rows=list.map((c,i)=>{
+  const aObj=resolveConnSide(c,"a"),bObj=resolveConnSide(c,"b");
+  const summaryTitle=aObj&&bObj?`${aObj.title.slice(0,20)} ⇄ ${bObj.title.slice(0,20)}`:(c.label||`Connection ${i+1}`);
+  return`<details class="item"><summary>${esc(summaryTitle)}</summary><div class="ib">
+   <label>Connection tag / relationship label</label>
+   <input data-s="connections" data-i="${i}" data-f="label" value="${esc(c.label||"")}" placeholder="e.g. Follow-up, Two sides, Policy & Markets">
+   <label>Context note (optional)</label>
+   <textarea data-s="connections" data-i="${i}" data-f="note" placeholder="Briefly explain how these two topics/posts connect…">${esc(c.note||"")}</textarea>
+   <label>Story / Topic A (pick a site post)</label>
+   <select data-s="connections" data-i="${i}" data-f="aId">${postSelectOptions(c.aId)}</select>
+   <label>Topic A override title (or custom label if no post picked)</label>
+   <input data-s="connections" data-i="${i}" data-f="aTitle" value="${esc(c.aTitle||"")}" placeholder="Leave blank to use picked post’s headline">
+   ${!c.aId?`<label>Topic A link URL</label><input data-s="connections" data-i="${i}" data-f="aUrl" value="${esc(c.aUrl||"")}" placeholder="https://… or #section">`:""}
+   <label>Story / Topic B (pick a site post)</label>
+   <select data-s="connections" data-i="${i}" data-f="bId">${postSelectOptions(c.bId)}</select>
+   <label>Topic B override title (or custom label if no post picked)</label>
+   <input data-s="connections" data-i="${i}" data-f="bTitle" value="${esc(c.bTitle||"")}" placeholder="Leave blank to use picked post’s headline">
+   ${!c.bId?`<label>Topic B link URL</label><input data-s="connections" data-i="${i}" data-f="bUrl" value="${esc(c.bUrl||"")}" placeholder="https://… or #section">`:""}
+   <div class="acts">
+    <button class="mini" data-m="up" data-s="connections" data-i="${i}">↑</button>
+    <button class="mini" data-m="dn" data-s="connections" data-i="${i}">↓</button>
+    <button class="mini" data-m="del" data-s="connections" data-i="${i}">Delete</button>
+   </div>
+  </div></details>`;
+ }).join("");
+ return`<details><summary>Connected stories / topic links (${list.length})</summary><div>
+  <p class="hint">Pair any two posts or topics shown on the site so readers can see how they connect and jump between them.</p>
+  ${rows}
+  <div class="acts"><button class="mini pri2" data-m="addconn">+ Connect two stories / topics</button></div>
+ </div></details>`;
+}
+function topLogoSection(){
+ const list=D.topLogos||[];
+ const scale=D.site.logoScale??100;
+ const height=D.site.logoHeight??34;
+ const gap=D.site.logoGap??12;
+ const rows=list.map((lg,i)=>{
+  const src=R(lg.img);
+  return`<details class="item"><summary>Logo ${i+1}${lg.alt?` — ${esc(lg.alt)}`:""}</summary><div class="ib">
+   ${src?`<div class="logo-prev"><img src="${esc(src)}" alt=""><span>${esc(lg.alt||"Logo "+(i+1))}</span></div>`:""}
+   <label>Image URL or uploaded asset</label>
+   <div class="ir"><input data-s="topLogos" data-i="${i}" data-f="img" value="${esc(lg.img||"")}" placeholder="https://… or upload"><button class="mini" data-up>Upload</button></div>
+   <label>Alt text / label</label>
+   <input data-s="topLogos" data-i="${i}" data-f="alt" value="${esc(lg.alt||"")}" placeholder="Brand / partner name">
+   <label>Optional link</label>
+   <div class="ir"><input data-s="topLogos" data-i="${i}" data-f="url" value="${esc(lg.url||"")}" placeholder="https://… or #home">${pick()}</div>
+   <label>Individual scale (<span data-lbl-iscale="${i}">${lg.scale||100}</span>%)</label>
+   <input type="range" min="40" max="200" step="5" data-s="topLogos" data-i="${i}" data-f="scale" value="${lg.scale||100}">
+   <div class="acts">
+    <button class="mini" data-m="up" data-s="topLogos" data-i="${i}">↑</button>
+    <button class="mini" data-m="dn" data-s="topLogos" data-i="${i}">↓</button>
+    <button class="mini" data-m="del" data-s="topLogos" data-i="${i}">Delete</button>
+   </div>
+  </div></details>`;
+ }).join("");
+ return`<details><summary>Top bar logos / badges (${list.length})</summary><div>
+  <p class="hint">Automatically placed at the top-left of the navigation bar. When 2 or more images are added, spacing and padding are applied automatically.</p>
+  <label>Overall scale (<span id="lbl-lscale">${scale}</span>%)</label>
+  <input type="range" min="40" max="220" step="5" data-s="site" data-i="" data-f="logoScale" value="${scale}">
+  <label>Base height (<span id="lbl-lheight">${height}</span>px)</label>
+  <input type="range" min="18" max="90" step="2" data-s="site" data-i="" data-f="logoHeight" value="${height}">
+  <label>Padding / gap between 2+ images (<span id="lbl-lgap">${gap}</span>px)</label>
+  <input type="range" min="0" max="48" step="2" data-s="site" data-i="" data-f="logoGap" value="${gap}">
+  <div class="acts" style="margin-bottom:8px">
+   <button class="mini pri2" data-logoup>🖼 Upload image(s)</button>
+   <button class="mini" data-m="addlogo">+ Add blank URL slot</button>
+  </div>
+  ${rows}
+ </div></details>`;
+}
+function drawer(){$("#drawer").innerHTML=`<div class="dh"><b>Site editor</b><button class="mini" data-close>Close</button></div>
+<div class="tools"><button class="pri2" data-a="html">⬇ Download site (HTML)</button><button class="pri" data-a="jsonx">⬇ Export JSON</button><button data-a="jsoni">⬆ Import JSON</button><button data-a="reset">Reset</button><input type="file" id="jf" accept=".json,application/json" hidden><input type="file" id="imf" accept="image/*" hidden><input type="file" id="lgf" accept="image/*" multiple hidden></div>
+<div class="dbody"><p class="hint">Saved automatically in this browser — export the JSON often. While this panel is open, every card on the site has a red ✕ to delete it, and clicking a card opens its article page (or plays its video).</p>${topLogoSection()}${connectionsSection()}${SCHEMA.map(sc=>sc.t==="obj"?`<details><summary>${sc.label}</summary><div>${sc.f.map(f=>fld({s:sc.k},f,D[sc.k][f[0]])).join("")}</div></details>`:`<details><summary>${sc.label} (${D[sc.k].length})</summary><div>${items(sc,D[sc.k],{s:sc.k})}</div></details>`).join("")}</div>`}
+const setEdit=v=>{EDIT=v;$("#drawer").classList.toggle("on",v);render()};
+const reopen=()=>{const o=[...$("#drawer").querySelectorAll("details")].map(d=>d.open),sc=$(".dbody").scrollTop;drawer();$("#drawer").querySelectorAll("details").forEach((d,i)=>d.open=!!o[i]);$(".dbody").scrollTop=sc};
+const lst=d=>d.sub?D[d.s][d.i][d.sub]:D[d.s];
+let upT,upBody;
+function processImageFile(f,cb){
+ if(/svg|gif/.test(f.type)){const r=new FileReader();r.onload=()=>cb(r.result);r.readAsDataURL(f);return}
+ const im=new Image();
+ im.onload=()=>{
+  const k=Math.min(1,1800/Math.max(im.width,im.height)),c=document.createElement("canvas");
+  c.width=im.width*k;c.height=im.height*k;
+  c.getContext("2d").drawImage(im,0,0,c.width,c.height);
+  const outType=/png|webp/i.test(f.type)?"image/png":"image/jpeg";
+  cb(outType==="image/png"?c.toDataURL("image/png"):c.toDataURL("image/jpeg",.86));
+  URL.revokeObjectURL(im.src);
+ };
+ im.src=URL.createObjectURL(f);
+}
+$("#drawer").addEventListener("input",e=>{const t=e.target,d=t.dataset;if(!d.f)return;const o=d.sub?D[d.s][d.i][d.sub][d.j]:d.i===""?D[d.s]:D[d.s][d.i];o[d.f]=t.value;
+ if(d.s==="site"&&d.f==="logoScale"&&$("#lbl-lscale"))$("#lbl-lscale").textContent=t.value;
+ if(d.s==="site"&&d.f==="logoHeight"&&$("#lbl-lheight"))$("#lbl-lheight").textContent=t.value;
+ if(d.s==="site"&&d.f==="logoGap"&&$("#lbl-lgap"))$("#lbl-lgap").textContent=t.value;
+ if(d.s==="topLogos"&&d.f==="scale"){const el=$(`[data-lbl-iscale="${d.i}"]`);if(el)el.textContent=t.value}
+ render();save()});
+$("#drawer").addEventListener("change",e=>{const t=e.target,d=t.dataset;
+ if(d.s==="connections"&&(d.f==="aId"||d.f==="bId")){render();save();reopen();return}
+ if(t.matches("[data-pick]")&&t.value){const i=t.previousElementSibling;i.value=t.value;i.dispatchEvent(new Event("input",{bubbles:true}));t.value=""}
+ if(t.id==="jf"&&t.files[0]){const r=new FileReader();r.onload=()=>{try{D=merge(JSON.parse(r.result));render();save();drawer();toast("JSON imported")}catch(x){toast("That file isn’t valid site JSON")}};r.readAsText(t.files[0]);t.value=""}
+ if(t.id==="imf"&&t.files[0]){const f=t.files[0];t.value="";
+  processImageFile(f,u=>{const id="m"+Date.now().toString(36)+Math.random().toString(36).slice(2,5);D.media[id]=u;const k="media:"+id;if(upBody){const p=upT.selectionStart||upT.value.length;upT.value=upT.value.slice(0,p)+`\n\n![Caption](${k})\n\n`+upT.value.slice(p)}else upT.value=k;upT.dispatchEvent(new Event("input",{bubbles:true}));toast("Image added")})}
+ if(t.id==="lgf"&&t.files.length){const files=[...t.files];t.value="";let doneCount=0;
+  files.forEach(f=>{processImageFile(f,u=>{
+   const id="m"+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+   D.media[id]=u;
+   D.topLogos.push({img:"media:"+id,alt:f.name.replace(/\.[^.]+$/,""),url:"",scale:100});
+   doneCount++;
+   if(doneCount===files.length){render();save();reopen();toast(files.length>1?`${files.length} logos added`:"Logo added")}
+  })})}});
+$("#drawer").addEventListener("click",e=>{const t=e.target,d=t.dataset;
+ if(t.matches("[data-close]"))return setEdit(false);
+ if(t.matches("[data-up]")){upT=t.previousElementSibling;upBody=false;$("#imf").click();return}
+ if(t.matches("[data-bodyup]")){upT=t.closest(".acts").previousElementSibling;upBody=true;$("#imf").click();return}
+ if(t.matches("[data-logoup]")){$("#lgf").click();return}
+ if(d.m==="addlogo"){D.topLogos.push({img:"",alt:"",url:"",scale:100});render();save();reopen();return}
+ if(d.m==="addconn"){const all=posts();D.connections.push({label:"Related topics",note:"",aId:all[0]?.id||"",aTitle:"",aUrl:"",bId:all[1]?.id||all[0]?.id||"",bTitle:"",bUrl:""});render();save();reopen();return}
+ if(d.m){const L=lst(d),ix=+(d.sub?d.j:d.i);
+  if(d.m==="add"){const sc=SCHEMA.find(x=>x.k===d.s),def=d.sub?sc.sub:sc,tpl=clone(L[L.length-1]||(d.sub?DEFAULT[d.s][0][d.sub][0]:DEFAULT[d.s][0]));Object.keys(tpl).forEach(k=>tpl[k]=Array.isArray(tpl[k])?[]:"");tpl[def.ti]="New "+(d.sub?"member":"item");L.push(tpl);ensure(D)}
+  if(d.m==="del"&&confirm("Delete this item?"))L.splice(ix,1);
+  if(d.m==="up"&&ix>0)[L[ix-1],L[ix]]=[L[ix],L[ix-1]];if(d.m==="dn"&&ix<L.length-1)[L[ix+1],L[ix]]=[L[ix],L[ix+1]];
+  render();save();reopen()}
+ if(d.a==="html")dl("site.html",buildHTML(),"text/html");
+ if(d.a==="jsonx")dl("site-data.json",JSON.stringify(clean(),null,2),"application/json");
+ if(d.a==="jsoni")$("#jf").click();
+ if(d.a==="reset"&&confirm("Reset everything to the starter content? Export JSON first if unsure.")){D=clone(DEFAULT);render();save();drawer()}});
+function dl(name,txt,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast("Downloaded "+name)}
+const clean=()=>{const c=clone(D),u=JSON.stringify({...c,media:0});for(const k in c.media)if(!u.includes("media:"+k))delete c.media[k];return c};
+function buildHTML(){const c=document.documentElement.cloneNode(true);
+ ["#app","#modal","#drawer"].forEach(s=>c.querySelector(s).innerHTML="");c.querySelector("#toast").style.display="none";c.querySelector("#fab").setAttribute("hidden","");
+ c.removeAttribute("style");c.querySelector("#drawer").className="";
+ c.querySelector("#site-data").textContent=JSON.stringify({...clean(),_published:true}).replace(/</g,"\\u003c");
+ return"<!DOCTYPE html>\n"+c.outerHTML}
+$("#fab").onclick=()=>setEdit(true);
+addEventListener("hashchange",()=>{render();const id=location.hash.slice(1),el=id&&document.getElementById(id);el?el.scrollIntoView():id!=="!"&&scrollTo(0,0);if(location.hash==="#edit")$("#fab").hidden=false});
+load();ensure(D);drawer();render();if(!PUB)save();
+if(!PUB||location.hash==="#edit")$("#fab").hidden=false;
+</script>
+
+</body></html>
