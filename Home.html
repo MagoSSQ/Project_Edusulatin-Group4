@@ -1,7 +1,21 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=1180, initial-scale=1">
+<meta name="viewport" content="width=1180, initial-scale=1, maximum-scale=5, user-scalable=yes">
+<script>
+(function(){
+ var DESKTOP_W=1180;
+ function fitViewport(){
+  var m=document.querySelector('meta[name="viewport"]');
+  if(!m)return;
+  var sw=Math.min(window.screen&&window.screen.width||window.innerWidth||DESKTOP_W,window.innerWidth||DESKTOP_W);
+  var scale=sw<DESKTOP_W?Math.max(0.2,+(sw/DESKTOP_W).toFixed(4)):1;
+  m.setAttribute("content","width="+DESKTOP_W+", initial-scale="+scale+", minimum-scale="+scale+", maximum-scale=5, user-scalable=yes");
+ }
+ fitViewport();
+ window.addEventListener("orientationchange",function(){setTimeout(fitViewport,120)});
+})();
+</script>
 <title>News24</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&amp;family=Figtree:wght@400;500;700&amp;display=swap" rel="stylesheet">
